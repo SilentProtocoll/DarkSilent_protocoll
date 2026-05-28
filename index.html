@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#060606" />
+<meta name="description" content="Silent Protocol: o método completo para vender no Instagram e TikTok sem mostrar o rosto, sem anúncios pagos, em 2h por dia." />
+<title>SILENT PROTOCOL — Venda no Instagram & TikTok sem aparecer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #060606;
+  --surface: #0f0f0f;
+  --surface2: #161616;
+  --red: #E8321A;
+  --red-muted: rgba(232,50,26,0.15);
+  --red-glow: rgba(232,50,26,0.4);
+  --fg: #F2EDE8;
+  --fg-muted: #7A7069;
+  --fg-mid: #B0A89E;
+  --border: rgba(242,237,232,0.07);
+  --border-red: rgba(232,50,26,0.28);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+  line-height: 1.6;
+}
+::selection { background: var(--red); color: #fff; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 16px;
+}
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-red), transparent); }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.section-title em { font-style: normal; color: var(--red); }
+
+/* STICKY TIMER */
+.sticky-timer {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--red);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sticky-timer .st-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+.sticky-timer .st-time {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+.sticky-timer .st-cta {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: #fff;
+  padding: 6px 16px;
+  border-radius: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.sticky-timer .st-cta:hover { opacity: 0.88; }
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 40px; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(6,6,6,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-dot {
+  width: 7px; height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse-dot 2.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--red);
+  flex-shrink: 0;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.65); }
+}
+nav { display: flex; gap: 28px; }
+nav a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+nav a:hover { color: var(--fg); }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 160px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(242,237,232,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,237,232,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 75%);
+}
+.hero-glow {
+  position: absolute;
+  top: -10%; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(232,50,26,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; max-width: 900px; margin: 0 auto; width: 100%; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-red);
+  background: var(--red-muted);
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fg-mid);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6.5vw, 88px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-title em { font-style: normal; color: var(--red); }
+.hero-tagline {
+  font-size: clamp(17px, 2.2vw, 22px);
+  color: var(--fg);
+  font-weight: 400;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.hero-sub {
+  font-size: clamp(14px, 1.6vw, 16px);
+  color: var(--fg-mid);
+  max-width: 560px;
+  font-weight: 300;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.btn-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 36px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(232,50,26,0.55), 0 0 60px rgba(232,50,26,0.2);
+  transition: box-shadow 0.3s, transform 0.2s;
+  position: relative;
+}
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(232,50,26,0.6);
+  pointer-events: none;
+}
+.btn-neon:hover {
+  box-shadow: 0 0 50px rgba(232,50,26,0.75), 0 0 100px rgba(232,50,26,0.3);
+  transform: translateY(-2px);
+}
+.btn-neon svg { width: 16px; height: 16px; flex-shrink: 0; }
+.hero-guarantee {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.proof-bar {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.proof-stat { display: flex; flex-direction: column; gap: 3px; }
+.proof-stat .num { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--fg); line-height: 1; }
+.proof-stat .desc { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-muted); }
+.proof-sep { width: 1px; height: 36px; background: var(--border); }
+
+/* WHAT YOU GET */
+.get { padding: 90px 24px; background: var(--surface); }
+.get-inner { max-width: 960px; margin: 0 auto; }
+.get-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+.get-item {
+  background: var(--surface2);
+  padding: 28px 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: background 0.25s;
+}
+.get-item:hover { background: #1c1c1c; }
+.get-icon {
+  width: 38px; height: 38px;
+  background: var(--red-muted);
+  border: 1px solid var(--border-red);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.get-text h4 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.get-text p { font-size: 13px; color: var(--fg-muted); line-height: 1.6; }
+.get-cta-wrap { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+/* FOR WHO */
+.for-who { padding: 90px 24px; }
+.for-who-inner { max-width: 960px; margin: 0 auto; }
+.pain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 48px;
+}
+.pain-item {
+  background: var(--surface);
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: background 0.25s;
+}
+.pain-item:hover { background: var(--surface2); }
+.pain-check {
+  width: 20px; height: 20px;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--red);
+  font-size: 10px;
+}
+.pain-item p { font-size: 14px; color: var(--fg-mid); line-height: 1.6; }
+.pain-item p strong { color: var(--fg); font-weight: 500; }
+
+/* MODULES */
+.modules { padding: 90px 24px; background: var(--surface); }
+.modules-inner { max-width: 960px; margin: 0 auto; }
+.module-list { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+.module-item {
+  background: var(--surface2);
+  border-left: 2px solid transparent;
+  padding: 26px 30px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 20px;
+  align-items: start;
+  transition: background 0.25s, border-color 0.25s;
+}
+.module-item:hover { background: #1c1c1c; border-left-color: var(--red); }
+.module-num { font-family: var(--font-mono); font-size: 11px; color: var(--red); letter-spacing: 0.1em; padding-top: 2px; }
+.module-body h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+.module-body p { font-size: 13px; color: var(--fg-muted); line-height: 1.6; }
+.module-body ul { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.module-body ul li { font-size: 12px; color: var(--fg-mid); padding-left: 14px; position: relative; }
+.module-body ul li::before { content: '—'; position: absolute; left: 0; color: var(--red); font-size: 10px; }
+.module-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.modules-cta { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+/* BENEFITS */
+.benefits { padding: 90px 24px; }
+.benefits-inner { max-width: 960px; margin: 0 auto; }
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+.benefit-card { background: var(--surface); padding: 28px 24px; transition: background 0.25s; }
+.benefit-card:hover { background: var(--surface2); }
+.benefit-icon { font-size: 22px; margin-bottom: 14px; display: block; }
+.benefit-card h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.benefit-card p { font-size: 13px; color: var(--fg-muted); line-height: 1.7; }
+
+/* TESTIMONIALS */
+.testimonials { padding: 90px 24px; background: var(--surface); }
+.testimonials-inner { max-width: 960px; margin: 0 auto; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+.testi-card { background: var(--surface2); padding: 28px; transition: background 0.25s; }
+.testi-card:hover { background: #1e1e1e; }
+.testi-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.testi-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; filter: grayscale(1); border: 1px solid var(--border); }
+.testi-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; }
+.testi-meta { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+.testi-quote { font-size: 13px; color: var(--fg-mid); line-height: 1.7; margin-bottom: 18px; }
+.testi-result { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--red); }
+.testi-result-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-top: 2px; }
+
+/* OFFER */
+.offer { padding: 90px 24px; }
+.offer-inner { max-width: 720px; margin: 0 auto; }
+.offer-box {
+  background: var(--surface);
+  border: 1px solid var(--border-red);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(232,50,26,0.12);
+}
+.offer-header {
+  background: var(--red-muted);
+  border-bottom: 1px solid var(--border-red);
+  padding: 20px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.offer-header .label { margin-bottom: 0; }
+.offer-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.offer-body { padding: 36px; }
+.offer-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+.offer-body h2 em { font-style: normal; color: var(--red); }
+.offer-body .desc { font-size: 14px; color: var(--fg-mid); margin-bottom: 30px; line-height: 1.7; }
+.offer-includes { margin-bottom: 30px; }
+.offer-includes h4 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 14px;
+}
+.offer-list { display: flex; flex-direction: column; gap: 9px; list-style: none; }
+.offer-list li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--fg-mid); }
+.offer-list li::before {
+  content: '✓';
+  width: 20px; height: 20px;
+  background: var(--red-muted);
+  border: 1px solid var(--border-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.offer-price { margin-bottom: 28px; }
+.offer-price .from {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.offer-price .price-row { display: flex; align-items: baseline; gap: 6px; }
+.offer-price .currency { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--fg-mid); }
+.offer-price .amount { font-family: var(--font-display); font-size: 60px; font-weight: 800; color: var(--fg); line-height: 1; letter-spacing: -0.03em; }
+.offer-price .installment { font-size: 12px; color: var(--fg-muted); margin-top: 6px; }
+.btn-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 32px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(232,50,26,0.45), 0 4px 20px rgba(232,50,26,0.3);
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.btn-cta:hover {
+  box-shadow: 0 0 60px rgba(232,50,26,0.65), 0 8px 30px rgba(232,50,26,0.4);
+  transform: translateY(-2px);
+}
+.btn-cta svg { width: 17px; height: 17px; flex-shrink: 0; }
+.guarantee-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 24px;
+  margin-top: 20px;
+}
+.guarantee-strip .gicon { font-size: 28px; flex-shrink: 0; }
+.guarantee-strip .gtxt h5 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+.guarantee-strip .gtxt p { font-size: 12px; color: var(--fg-muted); line-height: 1.5; }
+.countdown-bar {
+  background: var(--surface2);
+  border-top: 1px solid var(--border-red);
+  padding: 18px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.countdown-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--fg-muted); }
+.countdown-timer { display: flex; align-items: center; gap: 3px; font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--fg); letter-spacing: 0.05em; }
+.cd-sep { color: var(--red); }
+.seats { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+
+/* FAQ */
+.faq { padding: 90px 24px; background: var(--surface); }
+.faq-inner { max-width: 720px; margin: 0 auto; }
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 2px; }
+.faq-item { background: var(--surface2); border-left: 2px solid transparent; transition: border-color 0.3s; }
+.faq-item.open { border-left-color: var(--red); }
+.faq-q { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; cursor: pointer; gap: 16px; user-select: none; }
+.faq-q span { font-family: var(--font-display); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.faq-icon { width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--fg-muted); font-size: 14px; transition: all 0.3s; }
+.faq-item.open .faq-icon { background: var(--red-muted); border-color: var(--red); color: var(--red); transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; padding: 0 26px; }
+.faq-a p { font-size: 13px; color: var(--fg-mid); line-height: 1.8; padding-bottom: 22px; }
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-cta { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.faq-cta .btn-cta { max-width: 480px; }
+
+/* FOOTER */
+footer { padding: 36px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.footer-logo { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.footer-copy { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .sticky-timer { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px 16px; }
+  .sticky-timer .st-label { font-size: 9px; }
+  .sticky-timer .st-time { font-size: 15px; }
+  .sticky-timer .st-cta { font-size: 10px; padding: 5px 12px; }
+  header { top: 36px; padding: 12px 16px; }
+  nav { display: none; }
+  .hero { padding: 130px 16px 60px; }
+  .hero-title { font-size: clamp(34px, 11vw, 56px); letter-spacing: -0.015em; }
+  .hero-tagline { font-size: 17px; }
+  .hero-sub { font-size: 14px; }
+  .proof-bar { gap: 18px; }
+  .proof-stat .num { font-size: 22px; }
+  .get-grid { grid-template-columns: 1fr; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .module-item { grid-template-columns: 36px 1fr; }
+  .module-tag { display: none; }
+  .offer-body { padding: 22px 20px; }
+  .offer-header { padding: 16px 20px; }
+  .offer-price .amount { font-size: 48px; }
+  .countdown-bar { padding: 14px 20px; }
+  .faq-cta .btn-cta { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(30px, 13vw, 48px); }
+  .btn-neon { padding: 16px 24px; font-size: 13px; }
+  .btn-cta { font-size: 13px; padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-timer">
+  <span class="st-label">Oferta encerra em</span>
+  <span class="st-time"><span id="st-h">23</span>:<span id="st-m">59</span>:<span id="st-s">00</span></span>
+  <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="st-cta">ACESSAR POR R$47</a>
+</div>
+
+<header>
+  <div class="logo"><span class="logo-dot"></span>SILENT PROTOCOL</div>
+  <nav>
+    <a href="#o-que-recebe">O Produto</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#provas">Resultados</a>
+    <a href="#acesso">Acesso</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner reveal">
+    <div class="hero-eyebrow"><span class="logo-dot"></span>Método validado · Instagram & TikTok · 2026</div>
+    <h1 class="hero-title">O protocolo que transforma<br />Instagram e TikTok em<br /><em>máquinas de vendas.</em></h1>
+    <p class="hero-tagline">Método completo por R$47 para criar renda online com tráfego orgânico.</p>
+    <p class="hero-sub">Sem mostrar o rosto. Sem anúncios pagos. Trabalhando 2h por dia.</p>
+    <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="btn-neon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      ACESSAR O PROTOCOLO
+    </a>
+    <div class="hero-guarantee">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Garantia de 7 dias — reembolso total sem perguntas
+    </div>
+    <div class="proof-bar">
+      <div class="proof-stat"><span class="num">1.428</span><span class="desc">operadores ativos</span></div>
+      <div class="proof-sep"></div>
+      <div class="proof-stat"><span class="num">R$8k+</span><span class="desc">média mês/aluno</span></div>
+      <div class="proof-sep"></div>
+      <div class="proof-stat"><span class="num">2h</span><span class="desc">por dia de trabalho</span></div>
+      <div class="proof-sep"></div>
+      <div class="proof-stat"><span class="num">R$47</span><span class="desc">acesso vitalício</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="get" id="o-que-recebe">
+  <div class="get-inner">
+    <div class="section-header reveal">
+      <span class="label">O que você recebe hoje</span>
+      <h2 class="section-title">Tudo que você precisa<br /><em>para começar a vender</em></h2>
+    </div>
+    <div class="get-grid">
+      <div class="get-item reveal"><div class="get-icon">🎬</div><div class="get-text"><h4>8 módulos em vídeo</h4><p>Passo a passo completo do zero até os primeiros R$8k/mês, sem atalhos ignorados.</p></div></div>
+      <div class="get-item reveal"><div class="get-icon">💬</div><div class="get-text"><h4>Scripts de DM prontos</h4><p>Sequência de 4 mensagens testada que transforma seguidor frio em comprador.</p></div></div>
+      <div class="get-item reveal"><div class="get-icon">📋</div><div class="get-text"><h4>Roteiros de Reels</h4><p>Templates por nicho para produzir conteúdo sem aparecer e sem precisar criar do zero.</p></div></div>
+      <div class="get-item reveal"><div class="get-icon">📅</div><div class="get-text"><h4>Calendário de 21 dias</h4><p>Plano editável semana a semana. Você sabe exatamente o que fazer em cada dia.</p></div></div>
+      <div class="get-item reveal"><div class="get-icon">⚡</div><div class="get-text"><h4>Biblioteca de hooks e CTAs</h4><p>Mais de 40 ganchos validados para primeiros 3 segundos de vídeo com alta retenção.</p></div></div>
+      <div class="get-item reveal"><div class="get-icon">🔄</div><div class="get-text"><h4>Atualizações gratuitas</h4><p>Algoritmos mudam. Você recebe tudo atualizado sem pagar nada a mais, para sempre.</p></div></div>
+    </div>
+    <div class="get-cta-wrap reveal">
+      <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="btn-neon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        ACESSAR O PROTOCOLO — R$47
+      </a>
+      <div class="hero-guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Garantia de 7 dias — reembolso total sem perguntas
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="for-who">
+  <div class="for-who-inner">
+    <div class="section-header reveal">
+      <span class="label">Este método é para você se…</span>
+      <h2 class="section-title">Você se identifica com<br /><em>algum desses cenários</em></h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Quer vender online mas <strong>não quer aparecer</strong> em câmera ou revelar sua identidade</p></div>
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Já tentou postar mas seus vídeos não passam de <strong>200 views</strong> e zero vendas</p></div>
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Gasta com tráfego pago sem retorno, ou simplesmente <strong>não tem verba para anúncios</strong></p></div>
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Tem um produto ou serviço mas não sabe como <strong>transformar seguidores em compradores</strong></p></div>
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Trabalha o dia inteiro e quer uma <strong>renda paralela ou substituta</strong> sem precisar de muito tempo</p></div>
+      <div class="pain-item reveal"><div class="pain-check">✓</div><p>Sente que as redes sociais funcionam pra todos <strong>menos pra você</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="modules" id="modulos">
+  <div class="modules-inner">
+    <div class="section-header reveal">
+      <span class="label">Conteúdo completo — 8 módulos</span>
+      <h2 class="section-title">O que você aprende<br /><em>em cada etapa</em></h2>
+    </div>
+    <div class="module-list">
+      <div class="module-item reveal">
+        <div class="module-num">01</div>
+        <div class="module-body"><h3>Identidade Sombra</h3><p>Como criar um perfil anônimo que converte, do zero.</p><ul><li>Posicionamento e nicho de alta conversão</li><li>Bio, destaque e feed configurados para vender</li><li>Nome, avatar e narrativa sem revelar identidade</li></ul></div>
+        <div class="module-tag">Fundação</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">02</div>
+        <div class="module-body"><h3>Algoritmo Reverso</h3><p>Como o Instagram e TikTok decidem quem ver — e como jogar a seu favor.</p><ul><li>Variáveis de distribuição orgânica em 2026</li><li>Tipos de conteúdo por fase de alcance</li><li>Frequência, horário e padrão de postagem ideal</li></ul></div>
+        <div class="module-tag">Alcance</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">03</div>
+        <div class="module-body"><h3>Gatilho Cinematográfico</h3><p>O roteiro de 7 segundos que prende, engaja e leva ao DM.</p><ul><li>Framework de hook, tensão e CTA invisível</li><li>Templates de roteiro por nicho</li><li>Produção simples: só celular e luz natural</li></ul></div>
+        <div class="module-tag">Conteúdo</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">04</div>
+        <div class="module-body"><h3>Conversão Silenciosa</h3><p>A sequência de DM que fecha venda sem pressão e sem parecer vendedor.</p><ul><li>Script completo de 4 mensagens (frio ao pagamento)</li><li>Objeções mais comuns e como neutralizar</li><li>Automação parcial com respostas rápidas</li></ul></div>
+        <div class="module-tag">Venda</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">05</div>
+        <div class="module-body"><h3>Oferta Irrecusável</h3><p>Estrutura de preço, bônus e escassez que aumenta conversão em até 3x.</p><ul><li>Como precificar para nicho orgânico</li><li>Bônus que reduzem objeção de preço</li><li>Scarcity real vs. fabricada — o que converte mais</li></ul></div>
+        <div class="module-tag">Oferta</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">06</div>
+        <div class="module-body"><h3>Funil Invisível</h3><p>Mecânica de tráfego orgânico que escala sem anúncios.</p><ul><li>Estratégia de Stories → DM → Venda</li><li>Como usar comentários como topo de funil</li><li>Reengajamento de leads frios parados</li></ul></div>
+        <div class="module-tag">Escala</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">07</div>
+        <div class="module-body"><h3>Cadência de 21 Dias</h3><p>O calendário exato dos perfis que dominam nichos saturados.</p><ul><li>Plano de conteúdo semana a semana</li><li>Como misturar Reels de alcance com Stories de venda</li><li>Rotina de 2h por dia para manter a cadência</li></ul></div>
+        <div class="module-tag">Execução</div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-num">08</div>
+        <div class="module-body"><h3>Escala Stealth</h3><p>Como delegar, clonar conteúdo e operar múltiplos perfis.</p><ul><li>Sistema de delegação para produção de conteúdo</li><li>Como replicar o método em novos nichos</li><li>Estrutura para faturar 6 dígitos com equipe mínima</li></ul></div>
+        <div class="module-tag">Automação</div>
+      </div>
+    </div>
+    <div class="modules-cta reveal">
+      <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="btn-neon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        QUERO OS 8 MÓDULOS POR R$47
+      </a>
+      <div class="hero-guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Garantia de 7 dias — reembolso total sem perguntas
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="section-header reveal">
+      <span class="label">Por que funciona</span>
+      <h2 class="section-title">O que torna o método<br /><em>diferente</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal"><span class="benefit-icon">🕶</span><h3>100% anônimo</h3><p>Você nunca precisa mostrar rosto, nome real ou localização. O perfil trabalha por você.</p></div>
+      <div class="benefit-card reveal"><span class="benefit-icon">🚫</span><h3>Zero tráfego pago</h3><p>100% orgânico. Nenhum centavo em anúncios. O algoritmo é seu parceiro, não seu inimigo.</p></div>
+      <div class="benefit-card reveal"><span class="benefit-icon">⏱</span><h3>2h por dia</h3><p>Desenhado para quem tem emprego ou negócio. Sem dedicação full-time.</p></div>
+      <div class="benefit-card reveal"><span class="benefit-icon">📋</span><h3>Scripts prontos</h3><p>Scripts de DM, roteiros de Reels e templates de oferta. Você não começa do zero em nada.</p></div>
+      <div class="benefit-card reveal"><span class="benefit-icon">🔄</span><h3>Replicável</h3><p>Funciona em qualquer nicho. Aprenda uma vez, aplique em múltiplas operações.</p></div>
+      <div class="benefit-card reveal"><span class="benefit-icon">📈</span><h3>Resultado nos 30 primeiros dias</h3><p>Seguindo a cadência de 21 dias, os resultados aparecem antes do fim do primeiro mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="testimonials" id="provas">
+  <div class="testimonials-inner">
+    <div class="section-header reveal">
+      <span class="label">Resultados reais</span>
+      <h2 class="section-title">Quem já está<br /><em>operando</em></h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <div class="testi-header">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face&q=80" alt="Lucas A." class="testi-avatar" width="42" height="42" />
+          <div><div class="testi-name">Lucas Andrade</div><div class="testi-meta">45 dias de operação</div></div>
+        </div>
+        <p class="testi-quote">"Nunca imaginei que daria certo sem mostrar o rosto. Segui o protocolo do módulo 1 ao 4 e em 45 dias já tinha uma renda consistente só com meu celular."</p>
+        <div class="testi-result">R$ 8.450</div>
+        <div class="testi-result-label">Faturamento no 1º mês completo</div>
+      </article>
+      <article class="testi-card reveal">
+        <div class="testi-header">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop&crop=face&q=80" alt="Marina R." class="testi-avatar" width="42" height="42" />
+          <div><div class="testi-name">Marina Ribeiro</div><div class="testi-meta">3 meses de operação</div></div>
+        </div>
+        <p class="testi-quote">"Trabalhava 10h por dia em um escritório. Hoje acordo quando quero. O DM script do módulo 4 foi o que desbloqueou tudo pra mim — mudou meu jeito de vender."</p>
+        <div class="testi-result">R$ 14.200/mês</div>
+        <div class="testi-result-label">Média nos últimos 2 meses</div>
+      </article>
+      <article class="testi-card reveal">
+        <div class="testi-header">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=128&h=128&fit=crop&crop=face&q=80" alt="Diego F." class="testi-avatar" width="42" height="42" />
+          <div><div class="testi-name">Diego Faria</div><div class="testi-meta">60 dias de operação</div></div>
+        </div>
+        <p class="testi-quote">"Antes eu tentava de tudo e nada funcionava. Com o calendário de 21 dias fiz meu primeiro R$5k orgânico. Hoje sei exatamente o que postar, quando e como converter."</p>
+        <div class="testi-result">R$ 22.100</div>
+        <div class="testi-result-label">Acumulado em 60 dias</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="offer" id="acesso">
+  <div class="offer-inner">
+    <div class="offer-box reveal">
+      <div class="offer-header">
+        <span class="label">Acesso imediato disponível</span>
+        <span class="offer-tag">Acesso vitalício</span>
+      </div>
+      <div class="offer-body">
+        <h2>Entre no<br /><em>Silent Protocol</em></h2>
+        <p class="desc">Acesso completo aos 8 módulos, scripts prontos, templates de conteúdo e todas as atualizações futuras — tudo num único pagamento.</p>
+        <div class="offer-includes">
+          <h4>O que está incluído</h4>
+          <ul class="offer-list">
+            <li>8 módulos em vídeo com passo a passo completo</li>
+            <li>Scripts de DM prontos para copiar e usar</li>
+            <li>Roteiros de Reels para cada fase do funil</li>
+            <li>Calendário de 21 dias editável</li>
+            <li>Biblioteca de hooks e CTAs validados</li>
+            <li>Templates de oferta e estrutura de preço</li>
+            <li>Atualizações gratuitas conforme algoritmo muda</li>
+          </ul>
+        </div>
+        <div class="offer-price">
+          <div class="from">De R$ 197</div>
+          <div class="price-row"><span class="currency">R$</span><span class="amount">47</span></div>
+          <div class="installment">pagamento único · acesso imediato</div>
+        </div>
+        <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="btn-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          ACESSAR O PROTOCOLO — R$47
+        </a>
+        <div class="guarantee-strip">
+          <span class="gicon">🛡</span>
+          <div class="gtxt">
+            <h5>Garantia incondicional de 7 dias</h5>
+            <p>Se por qualquer motivo não ficar satisfeito, basta enviar um e-mail. Reembolso total processado sem perguntas e sem burocracia.</p>
+          </div>
+        </div>
+      </div>
+      <div class="countdown-bar">
+        <span class="countdown-label">Vagas fecham em</span>
+        <div class="countdown-timer"><span id="cd-h">23</span><span class="cd-sep">:</span><span id="cd-m">59</span><span class="cd-sep">:</span><span id="cd-s">00</span></div>
+        <span class="seats">⬤ 17 vagas restantes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-header reveal">
+      <span class="label">Dúvidas frequentes</span>
+      <h2 class="section-title">Antes de decidir,<br /><em>leia isto</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span>Preciso ter seguidores pra começar?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Não. O método foi desenvolvido para contas do zero. A estratégia de algoritmo reverso do módulo 2 é específica para quem está começando sem audiência prévia. Vários alunos fizeram suas primeiras vendas com menos de 500 seguidores.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Funciona pra qualquer nicho?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Sim. O protocolo funciona em infoprodutos, serviços, dropshipping, afiliados e produtos físicos. O módulo 1 inclui um guia de seleção de nicho com os 12 nichos de maior conversão orgânica em 2026.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Quanto tempo leva pra ver resultado?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Seguindo a cadência de 21 dias do módulo 7, a maioria dos alunos começa a receber DMs qualificados entre a segunda e terceira semana. As primeiras vendas geralmente acontecem dentro dos 30 primeiros dias de operação.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Preciso aparecer em câmera?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Não em nenhum momento. O módulo 3 inteiro é focado em produção de conteúdo anônimo — voz off, texto animado, imagens e formatos que performam sem mostrar rosto. Vários alunos nunca apareceram e faturam consistentemente.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>E se eu não gostar? Tem garantia?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Sim. Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeito, basta enviar um e-mail e o reembolso é processado integralmente, sem perguntas e sem burocracia.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>O acesso expira?</span><div class="faq-icon">+</div></div>
+        <div class="faq-a"><p>Não. O acesso é vitalício. Você também recebe todas as atualizações futuras sem custo adicional — importante já que os algoritmos do Instagram e TikTok mudam com frequência.</p></div>
+      </div>
+    </div>
+    <div class="faq-cta reveal">
+      <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener" class="btn-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        ACESSAR O PROTOCOLO — R$47
+      </a>
+      <div class="hero-guarantee" style="margin-top:4px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Garantia de 7 dias — reembolso total sem perguntas
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span class="logo-dot"></span>Silent Protocol</div>
+  <div class="footer-copy">© 2026 — Todos os direitos reservados</div>
+  <div class="footer-copy">Operação confidencial</div>
+</footer>
+
+<script>
+const end = Date.now() + (23 * 3600 + 59 * 60) * 1000;
+function pad(n) { return String(n).padStart(2, '0'); }
+function tick() {
+  const d = Math.max(0, end - Date.now());
+  const h = pad(Math.floor(d / 3600000));
+  const m = pad(Math.floor(d % 3600000 / 60000));
+  const s = pad(Math.floor(d % 60000 / 1000));
+  document.getElementById('st-h').textContent = h;
+  document.getElementById('st-m').textContent = m;
+  document.getElementById('st-s').textContent = s;
+  document.getElementById('cd-h').textContent = h;
+  document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
+}
+tick();
+setInterval(tick, 1000);
+
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 30);
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
